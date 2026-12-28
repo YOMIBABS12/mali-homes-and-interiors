@@ -161,3 +161,30 @@ footer {
   .form { grid-template-columns: 1fr; }
   .hero { min-height: 78vh; }
 }
+
+/* Top notch upgrade */
+.hero h1 { font-size: clamp(3rem, 8vw, 5.6rem); letter-spacing: -0.01em; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; max-width:1120px; margin:-3rem auto 0; padding:0 clamp(1.2rem,4vw,2rem); position:relative; z-index:5; }
+.stat { background:var(--ink); color:#f3e9d2; border-radius:18px; padding:1.4rem; border:1px solid #3a332a; }
+.stat strong { display:block; font-family:Fraunces,Georgia,serif; font-size:1.9rem; color:#e8c87a; font-weight:500; }
+.stat span { color:#cfc2a8; font-size:.92rem; }
+.cases { display:grid; gap:1.2rem; margin-top:1.6rem; }
+.case { display:grid; grid-template-columns:1.15fr 1fr; background:#fff; border:1px solid var(--line); border-radius:22px; overflow:hidden; }
+.case img { width:100%; height:100%; min-height:300px; object-fit:cover; }
+.case-body { padding:clamp(1.4rem,3vw,2.4rem); align-self:center; }
+.case-body h3 { font-size:clamp(1.6rem,3vw,2.2rem); margin:.4rem 0 .6rem; }
+.case-meta { text-transform:uppercase; letter-spacing:.22em; font-size:.72rem; font-weight:700; color:var(--gold-dark); }
+.case-body p { color:var(--muted); }
+.ba { position:relative; border-radius:22px; overflow:hidden; margin-top:1.4rem; aspect-ratio:16/8; background:#111; }
+.ba img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ba .before { filter:grayscale(1) brightness(.72) contrast(.92); }
+.ba .after-wrap { position:absolute; inset:0; overflow:hidden; }
+.ba .after-wrap img { width:100vw; max-width:none; }
+.ba-label { position:absolute; top:1rem; z-index:3; background:rgba(0,0,0,.55); color:#fff; padding:.35rem .8rem; border-radius:999px; font-size:.8rem; font-weight:700; letter-spacing:.14em; }
+.ba input[type=range] { position:absolute; inset:auto 1rem 1rem 1rem; width:calc(100% - 2rem); z-index:4; accent-color:var(--gold); }
+.quote-band { background:var(--ink); color:#f3e9d2; border-radius:24px; padding:clamp(2rem,5vw,3.5rem); text-align:center; }
+.quote-band h2 { color:#fff; }
+.quote-band p { color:#cfc2a8; max-width:680px; margin-inline:auto; }
+.mood { display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin-top:1.4rem; }
+.mood img { width:100%; height:220px; object-fit:cover; border-radius:16px; }
+@media (max-width:760px){ .case{grid-template-columns:1fr} .mood{grid-template-columns:1fr 1fr} .ba{aspect-ratio:4/3} }

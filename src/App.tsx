@@ -72,6 +72,7 @@ export default function App() {
   const [category, setCategory] = useState<Category>('All')
   const [lightbox, setLightbox] = useState<string | null>(null)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
+  const [reveal, setReveal] = useState(55)
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -150,6 +151,14 @@ export default function App() {
           </div>
         </section>
 
+        
+        <section className="stats" aria-label="Mali Homes at a glance">
+          <div className="stat"><strong>Abuja</strong><span>Interior design studio, Nigeria</span></div>
+          <div className="stat"><strong>4</strong><span>Signature services, planning to styling</span></div>
+          <div className="stat"><strong>Luxury</strong><span>Meets functionality, in every room</span></div>
+          <div className="stat"><strong>1</strong><span>Consultation to unlock your dream home</span></div>
+        </section>
+
         <section className="section about">
           <p className="eyebrow dark">About the studio</p>
           <h2>Luxury that works for everyday living</h2>
@@ -164,6 +173,50 @@ export default function App() {
             page, @malihomes_and_interiors. This website is our permanent home online, where
             clients can see our style, trust our work, and book a consultation in one place.
           </p>
+        </section>
+
+        
+        <section className="section" id="cases">
+          <p className="eyebrow dark">Selected work</p>
+          <h2>Proof beats promises</h2>
+          <p className="muted">Sample design concepts showing how Mali Homes project stories will be presented. Real project photos and details will replace these with the owner.</p>
+          <div className="cases">
+            <article className="case">
+              <img src={img('photo-1618221195710-dd6b41faaea6')} alt="Sample luxury living room concept" loading="lazy" />
+              <div className="case-body"><p className="case-meta">Sample concept · Living room · Abuja</p>
+                <h3>The Serene Abuja Living Room</h3>
+                <p>A calm, elegant space for family and guests, neutral sofas, gold accents, statement lighting, and artwork layered to feel warm, never cold.</p>
+                <a className="btn btn-gold btn-small" href="#book">Start a space like this</a></div>
+            </article>
+            <article className="case">
+              <img src={img('photo-1616594039964-ae9021a400a0')} alt="Sample luxury bedroom concept" loading="lazy" />
+              <div className="case-body"><p className="case-meta">Sample concept · Master bedroom · Abuja</p>
+                <h3>The Gold Accent Master Suite</h3>
+                <p>A private retreat designed for rest, soft textures, ambient light, and luxury finishes that make every evening feel like a hotel, only more personal.</p>
+                <a className="btn btn-gold btn-small" href="#book">Book a consultation</a></div>
+            </article>
+          </div>
+
+          <h2 style={{ marginTop: '3rem' }}>Drag to see the transformation</h2>
+          <p className="muted">Sample before and after concept. Drag the slider.</p>
+          <div className="ba">
+            <img className="before" src={img('photo-1600210492486-724fe5c67fb0', 1800)} alt="Before, plain room sample" />
+            <div className="after-wrap" style={{ width: `${reveal}%` }}>
+              <img src={img('photo-1600210492486-724fe5c67fb0', 1800)} alt="After, styled luxury room sample" />
+            </div>
+            <span className="ba-label" style={{ left: '1rem' }}>AFTER</span>
+            <span className="ba-label" style={{ right: '1rem' }}>BEFORE</span>
+            <input type="range" min="0" max="100" value={reveal} onChange={(e) => setReveal(Number(e.target.value))} aria-label="Before and after slider" />
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="quote-band">
+            <p className="eyebrow">Client stories</p>
+            <h2>Your space could be next</h2>
+            <p>Real client words will live here. Mali Homes, send us your favourite client feedback and project photos, and this section becomes your strongest proof.</p>
+            <a className="btn btn-gold" href="#book">Book your consultation</a>
+          </div>
         </section>
 
         <section className="section" id="services">
